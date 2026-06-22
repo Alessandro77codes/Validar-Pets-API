@@ -1,0 +1,324 @@
+{
+  "info": {
+    "_postman_id": "419bf31c-5caa-4171-b1a0-0b27a6aca115",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50324626",
+    "_collection_link": "https://go.postman.co/collection/50324626-419bf31c-5caa-4171-b1a0-0b27a6aca115?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Buscar Pets por Status Disponível",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validar se o Status Code é 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Validar se o status do pet é available\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData[0].status).to.eql(\"available\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/findByStatus?status=available",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "available"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar Novo Pet",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Teste 1: Validar se a API respondeu com status 200 OK\r",
+              "pm.test(\"Status da resposta é 200 (Criado)\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Captura e salvamento do ID dinâmico global (Melhor prática de QA)\r",
+              "var jsonData = pm.response.json();\r",
+              "pm.globals.set(\"petIdDinamico\", jsonData.id);\r",
+              "\r",
+              "// Teste 2: Validar se o nome do pet retornado contém o sobrenome esperado\r",
+              "pm.test(\"Validar se o nome do pet criado está correto\", function () {\r",
+              "    pm.expect(jsonData.name).to.include(\"Santos\");\r",
+              "});\r",
+              "\r",
+              "// Teste 3: Validar se a categoria do pet está correta\r",
+              "pm.test(\"Validar se a categoria do pet está correta\", function () {\r",
+              "    pm.expect(jsonData.category.name).to.eql(\"Cachorros\");\r",
+              "});\r",
+              "\r",
+              "// Teste 4: Validar o Contrato / Tipagem dos dados principais\r",
+              "pm.test(\"Validar a tipagem dos campos obrigatórios (Contrato)\", function () {\r",
+              "    pm.expect(jsonData.id).to.be.a('number');\r",
+              "    pm.expect(jsonData.name).to.be.a('string');\r",
+              "    pm.expect(jsonData.photoUrls).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "// Teste 5: Validar robustez contra valores nulos em campos cruciais\r",
+              "pm.test(\"Garantir que os campos cruciais não retornaram vazios ou nulos\", function () {\r",
+              "    pm.expect(jsonData.id).to.not.be.null;\r",
+              "    pm.expect(jsonData.name).to.not.be.null;\r",
+              "    pm.expect(jsonData.status).to.not.be.null;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": {{$randomInt}},\r\n  \"category\": {\r\n    \"id\": 1,\r\n    \"name\": \"Cachorros\"\r\n  },\r\n  \"name\": \"{{$randomFirstName}} Santos\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"vacinado\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "`Buscar Pet por ID`",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Teste 1: Validar se a busca retornou sucesso\r",
+              "pm.test(\"Status da resposta é 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Teste 2: Validar se o ID retornado é o mesmo que buscamos\r",
+              "pm.test(\"Validar o ID do pet retornado\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.id).to.eql(pm.globals.get(\"petIdDinamico\"));\r",
+              "});\r",
+              "\r",
+              "// Teste 3: Validar se o nome do pet está correto\r",
+              "pm.test(\"Validar o nome do pet\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.name).to.include(\"Santos\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/{{petIdDinamico}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "{{petIdDinamico}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "`Atualizar Pet Existente`",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Teste 1: Validar se a API aceitou a atualização com sucesso\r",
+              "pm.test(\"Status da resposta é 200 OK (Atualizado)\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Teste 2: Validar se o status do pet foi alterado para 'sold' no retorno\r",
+              "pm.test(\"Validar se o status foi atualizado para sold\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.status).to.eql(\"sold\");\r",
+              "});\r",
+              "\r",
+              "// Teste 3: Garantir que o ID do pet não mudou durante a atualização\r",
+              "pm.test(\"Validar se o ID permanece o mesmo\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.id).to.eql(192606);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 192606,\r\n  \"category\": {\r\n    \"id\": 1,\r\n    \"name\": \"Cachorros\"\r\n  },\r\n  \"name\": \"Rex Santos\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"vacinado\"\r\n    }\r\n  ],\r\n  \"status\": \"sold\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Upload de Imagem do Pet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "additionalMetadata",
+              "value": "Foto do Rex Santos",
+              "type": "text",
+              "uuid": "902e95bf-755c-4a2f-a827-6c6f7d213a07"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "14e05d1e-332d-49c8-a3d5-f3e890ad7190",
+              "src": "/C:/Users/User/OneDrive/Desktop/Massa de Testes/Screenshot 2026-06-21 183623.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/{{petIdDinamico}}/uploadImage",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "{{petIdDinamico}}",
+            "uploadImage"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Pet por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Teste 1: Validar se a API deletou com sucesso\r",
+              "pm.test(\"Status da resposta é 200 OK (Deletado)\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Teste 2: Validar se o corpo da resposta confirma o ID deletado\r",
+              "pm.test(\"Validar se o ID deletado está correto na mensagem\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.message).to.eql(String(pm.globals.get(\"petIdDinamico\")));\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/{{petIdDinamico}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "{{petIdDinamico}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
