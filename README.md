@@ -1,0 +1,98 @@
+# 🚀 Hub Avançado de Automação de APIs com Postman & Newman CLI
+
+Bem-vindo ao meu repositório centralizado de engenharia de QA focado em automação de testes de API Rest. Este projeto demonstra a aplicação prática de estratégias de testes modernos, validação robusta de ponta a ponta e a estruturação de relatórios executivos protegidos contra vazamento de dados confidenciais.
+
+---
+
+## 📁 Jornada do Projeto, Temas & Evidências Visuais
+
+### 1. Início do Projeto Postman com CRUD
+Configuração inicial do ambiente de testes estruturando uma Collection dedicada e limpa para organizar os fluxos de automação do ciclo de vida dos dados.
+
+![Início do CRUD](inicio%20do%20projeto%20postan%20com%20crud%20.gif)
+
+---
+
+### 2. Criando Dados com POST (Criar Novo Pet)
+Inserção de novos registros na API usando payloads padronizados, validando respostas corretas do servidor e iniciando as bases de asserções da suíte.
+
+![POST Criar Dado](criando%20da%20com%20post%20no%20postman.gif)
+
+---
+
+### 3. Trabalhando com Métodos de Leitura (GET Listagem)
+Mapeamento e validação de requisições de consulta em lote (Filtros por Status), garantindo que a estrutura e o status da resposta retornem com sucesso.
+
+![GET por Status](trabalhando%20com%20get%20no%20postmam.gif)
+
+---
+
+### 4. Executando Consultas Isoladas (GET por ID)
+Validação de integridade de dados e isolamento de escopo técnico, testando se a API retorna com precisão os dados exatos do registro dinâmico criado anteriormente.
+
+![GET por ID Isolado](GET%20para%20buscar%20o%20pet%20de%20forma%20isolada%20.gif)
+
+---
+
+### 5. Atualização de Registros com o Método PUT
+Submissão de alterações estruturais em registros existentes para validar a persistência correta das modificações e estabilidade da rota de edição.
+
+![PUT Atualizar](PUT%20para%20atualizar%20um%20registro%20existentee.gif)
+
+---
+
+### 6. Exclusão de Recursos (Deletando Dados)
+Cenários específicos para validar o fluxo de remoção segura de registros, garantindo o isolamento da base e a limpeza pós-execução da suíte de testes.
+
+![DELETE Deletar](deletando%20dados.gif)
+
+---
+
+### 7. Encadeamento de Requests e Massa de Dados Dinâmica
+Implementação de engenharia de dados dinâmica através do uso de variáveis globais e de ambiente (`pm.environment.set`). O fluxo captura IDs gerados em tempo de execução pelas requisições de criação para alimentar organicamente os próximos testes.
+
+![Encadeamento Dinâmico](Encadeamento%20de%20Requests%20e%20Massa%20de%20Dados%20D.gif)
+
+---
+
+### 8. Testes Inteligentes de Contrato e Massa de Dados Avançada
+Validação estrutural minuciosa de tipos (JSON Schema) para garantir a integridade dos contratos de software, blindando a aplicação contra alterações inesperadas de layout no back-end.
+
+![Testes de Contrato](Testes%20Inteligentes%20de%20Contrato%20e%20Massa%20d.gif)
+
+---
+
+### 9. Fazendo Upload de Arquivos via API
+Cenário avançado que simula o comportamento de envio de imagens e anexos em formato binário (`multipart/form-data`) para o servidor.
+
+![Upload de Arquivos](fazendo%20uploud%20de%20arquivo.gif)
+
+---
+
+### 10. Execução Nativa via Linha de Comando (Newman CLI)
+Migração da suíte de testes do ambiente gráfico para execução otimizada via terminal pelo **Newman CLI**, preparando o ecossistema para futuras integrações CI/CD.
+
+![Newman CLI](Automacao%20de%20API%20de%20Ponta%20a%20Ponta%20co.gif)
+
+---
+
+### 11. Dashboards Avançados em HTML com Newman (htmlextra)
+Geração de painéis visuais interativos e relatórios completos utilizando a extensão `htmlextra`. O comando bloqueia o vazamento de tokens de autenticação `Authorization` e payloads confidenciais do documento compartilhado.
+
+![Relatório HTML Newman](Como%20Gerar%20Relatorios%20Visuais%20em%20HTML%20.gif)
+
+---
+
+## 🧠 Engenharia de QA — Guia Definitivo de Status Codes HTTP
+
+Compreender e validar as respostas do servidor é uma das disciplinas mais críticas de um Analista de Testes. Mapeamos toda a arquitetura de códigos do projeto neste painel instrutivo:
+
+![Guia de Status Codes](status%20code.png)
+
+---
+
+## 🛠️ Como Executar Este Projeto Localmente
+
+1. Prepare o seu ambiente global do Node.js rodando o instalador das dependências do Newman:
+```bash
+   npm install -g newman newman-reporter-htmlextra
